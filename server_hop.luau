@@ -60,4 +60,13 @@ local function hopServer()
 	warn("No available servers found outside cooldown")
 end
 
-hopServer()
+local UserInputService = game:GetService("UserInputService")
+local SERVER_HOP_KEY = Enum.KeyCode.H
+
+UserInputService.InputBegan:Connect(function(input, gp)
+	if gp then return end
+	if input.KeyCode == SERVER_HOP_KEY then
+		print("[SERVER HOP] Attempting to hop servers...")
+		hopServer()
+	end
+end)
